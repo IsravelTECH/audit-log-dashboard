@@ -1,4 +1,5 @@
-<img width="1920" height="2384" alt="Screenshot 2026-07-22 120940" src="https://github.com/user-attachments/assets/3aa8c4b8-7c53-43c2-99ae-b99dfb6e34b4" />
+<img width="1866" height="2267" alt="Screenshot 2026-07-22 120940" src="https://github.com/user-attachments/assets/76a33bdb-6e5e-41bf-a736-d484a740942d" />
+
 
 # 🛡️ Audit Log Dashboard
 
