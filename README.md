@@ -493,7 +493,6 @@ The application has been tested for
 Deploy using
 
 - Vercel
-- Netlify
 
 ---
 
@@ -502,8 +501,6 @@ Deploy using
 Deploy using
 
 - Render
-- Railway
-- Koyeb
 
 ---
 
