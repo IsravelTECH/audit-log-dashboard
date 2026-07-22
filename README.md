@@ -1,3 +1,5 @@
+<img width="1920" height="2384" alt="Screenshot 2026-07-22 120940" src="https://github.com/user-attachments/assets/3aa8c4b8-7c53-43c2-99ae-b99dfb6e34b4" />
+
 # 🛡️ Audit Log Dashboard
 
 A full-stack web application built using **React, Node.js, Express, and MongoDB** that enables security engineers to upload, monitor, search, and investigate system audit logs efficiently.
