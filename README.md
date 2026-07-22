@@ -1,73 +1,88 @@
 <img width="1866" height="2267" alt="Screenshot 2026-07-22 120940" src="https://github.com/user-attachments/assets/76a33bdb-6e5e-41bf-a736-d484a740942d" />
 
-
 # 🛡️ Audit Log Dashboard
 
-A full-stack web application built using **React, Node.js, Express, and MongoDB** that enables security engineers to upload, monitor, search, and investigate system audit logs efficiently.
+A modern Full Stack Audit Log Monitoring Dashboard built using **React.js, Node.js, Express.js, and MongoDB Atlas**.
 
-The application supports bulk log uploads, server-side filtering, searching, sorting, pagination, and an interactive dashboard with charts and statistics to simplify audit log analysis.
+The application allows security engineers to upload, monitor, search, filter, sort, and investigate system audit logs efficiently through a responsive dashboard with server-side processing.
+
+---
+
+# 🌐 Live Demo
+
+### Frontend (Vercel)
+
+https://audit-log-dashboard-five.vercel.app/
+
+### Backend API (Render)
+
+https://audit-log-dashboard-81nh.onrender.com/
+
+### GitHub Repository
+
+https://github.com/IsravelTECH/audit-log-dashboard
 
 ---
 
 # 📌 Project Overview
 
-Security teams generate thousands of audit logs every day. Manually investigating these logs is difficult and time-consuming.
+Security systems generate thousands of audit logs every day. Manually analyzing these logs is difficult and time-consuming.
 
-The **Audit Log Dashboard** provides a centralized interface to:
+This project provides a centralized dashboard where users can:
 
 - Upload audit logs in bulk
-- Store logs in MongoDB
+- Store logs in MongoDB Atlas
 - Search logs instantly
-- Filter by severity and status
-- Sort logs by timestamp
-- View statistics
-- Visualize log distribution using charts
+- Filter by Severity and Status
+- Sort logs by Timestamp
+- View summary statistics
+- Visualize data using interactive charts
 - Navigate large datasets using server-side pagination
 
-The project follows a modern client-server architecture with a responsive and professional user interface.
+The application follows a scalable client-server architecture and provides a clean, responsive user interface.
 
 ---
 
-# 🚀 Features
+# ✨ Features
 
-## Backend Features
+## Backend
 
-- Bulk Upload API
-- Store logs in MongoDB
-- RESTful API architecture
+- Bulk Upload API (Supports up to **10,000 logs**)
+- MongoDB Atlas Integration
+- RESTful API
 - Server-side Search
 - Server-side Filtering
 - Server-side Sorting
 - Server-side Pagination
+- Input Validation
 - Error Handling
-- JSON Validation
 
 ---
 
-## Frontend Features
+## Frontend
 
 - Professional Dashboard UI
 - Responsive Design
 - Material UI Components
 - Upload JSON Logs
-- Automatic Dashboard Refresh after Upload
+- Automatic Dashboard Refresh
 - Search Logs
 - Filter by Severity
 - Filter by Status
-- Pagination
+- Server-side Pagination
 - Rows Per Page Selection
 - Statistics Cards
 - Severity Distribution Chart
 - Status Distribution Chart
 - Dark / Light Theme
-- Loading Spinner
-- Empty State Handling
-- Error Alerts
+- Loading Indicators
 - Success Notifications
+- Error Alerts
+- View Log Details
 
 ---
 
-# 🏗️ Tech Stack
+# 🏗️ Technology Stack
 
 ## Frontend
 
@@ -87,8 +102,16 @@ The project follows a modern client-server architecture with a responsive and pr
 
 ## Database
 
-- MongoDB
+- MongoDB Atlas
 - Mongoose
+
+---
+
+## Deployment
+
+- Frontend → Vercel
+- Backend → Render
+- Database → MongoDB Atlas
 
 ---
 
@@ -98,22 +121,27 @@ The project follows a modern client-server architecture with a responsive and pr
 audit-log-dashboard
 │
 ├── backend
+│   ├── config
 │   ├── controllers
 │   ├── models
 │   ├── routes
-│   ├── config
 │   ├── server.js
 │   └── package.json
 │
 ├── frontend
 │   ├── src
+│   │   ├── api
+│   │   ├── assets
 │   │   ├── components
 │   │   ├── pages
-│   │   ├── api
+│   │   ├── theme
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   │
 │   └── package.json
+│
+├── sample-data
+│   └── 10000_logs.json
 │
 ├── README.md
 └── .gitignore
@@ -142,15 +170,13 @@ Each audit log contains the following fields.
 
 ---
 
-# ⚙️ Installation Guide
+# ⚙️ Installation
 
 ## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/audit-log-dashboard.git
-```
+git clone https://github.com/IsravelTECH/audit-log-dashboard.git
 
-```bash
 cd audit-log-dashboard
 ```
 
@@ -174,7 +200,10 @@ Create a `.env` file
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
+
+MONGODB_URI=your_mongodb_connection_string
+
+CLIENT_URL=http://localhost:5173
 ```
 
 Start backend
@@ -205,7 +234,13 @@ Install dependencies
 npm install
 ```
 
-Start frontend
+Create a `.env` file
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Run frontend
 
 ```bash
 npm run dev
@@ -223,19 +258,38 @@ http://localhost:5173
 
 ## Upload Logs
 
-**POST**
+### POST
 
 ```
 /api/logs/upload
 ```
 
-Uploads multiple audit logs.
+Uploads multiple audit log records.
+
+Example Request
+
+```json
+[
+  {
+    "actor": "priya.nair@company.com",
+    "role": "admin",
+    "action": "DELETE_USER",
+    "resource": "/api/users/334",
+    "resourceType": "USER",
+    "ipAddress": "192.168.1.45",
+    "region": "ap-south-1",
+    "severity": "HIGH",
+    "status": "Unresolved",
+    "timestamp": "2025-06-14T08:32:11Z"
+  }
+]
+```
 
 ---
 
 ## Get Logs
 
-**GET**
+### GET
 
 ```
 /api/logs
@@ -243,10 +297,10 @@ Uploads multiple audit logs.
 
 Supports
 
-- Pagination
 - Search
 - Filtering
 - Sorting
+- Pagination
 
 Example
 
@@ -268,9 +322,7 @@ GET /api/logs?search=admin
 
 ```
 GET /api/logs?severity=HIGH
-```
 
-```
 GET /api/logs?status=Resolved
 ```
 
@@ -284,11 +336,28 @@ GET /api/logs?sort=timestamp&order=desc
 
 ---
 
-# 🔍 Dashboard Features
+## Example Response
 
-The dashboard includes:
+```json
+{
+  "success": true,
+  "logs": [],
+  "pagination": {
+    "currentPage": 1,
+    "limit": 10,
+    "totalLogs": 1000,
+    "totalPages": 100
+  }
+}
+```
 
-### Dashboard Header
+---
+
+# 📊 Dashboard Features
+
+The dashboard includes
+
+## Header
 
 - Security Audit Monitoring
 - Upload Logs Button
@@ -296,7 +365,7 @@ The dashboard includes:
 
 ---
 
-### Statistics Cards
+## Statistics Cards
 
 Displays
 
@@ -307,28 +376,26 @@ Displays
 
 ---
 
-### Interactive Charts
+## Charts
 
-Two pie charts are provided
+Interactive Pie Charts
 
 - Severity Distribution
 - Status Distribution
 
 ---
 
-### Filters
+## Filters
 
-Users can
-
-- Search logs
-- Filter by severity
-- Filter by status
+- Search
+- Severity Filter
+- Status Filter
 
 ---
 
-### Log Table
+## Audit Log Table
 
-Displays all audit logs including
+Displays
 
 - Actor
 - Role
@@ -340,104 +407,127 @@ Displays all audit logs including
 - Severity
 - Status
 - Timestamp
+- View Details
 
 ---
 
-### Pagination
+## Pagination
 
-Server-side pagination includes
-
+- Server-side Pagination
+- Rows Per Page
 - Page Navigation
-- Rows Per Page Selection
+
+---
+
+# 🏛️ Architecture
+
+```
+React.js (Vercel)
+
+        │
+
+      Axios
+
+        │
+
+        ▼
+
+Node.js + Express (Render)
+
+        │
+
+    Mongoose
+
+        │
+
+        ▼
+
+MongoDB Atlas
+```
 
 ---
 
 # 🛠 Technical Decisions
 
-Several architectural decisions were made while developing this project.
-
 ## React
 
-React was chosen because it enables reusable components, efficient rendering, and a scalable frontend architecture.
+Chosen for its component-based architecture, reusability, and efficient rendering.
 
 ---
 
 ## Express.js
 
-Express provides a lightweight and fast REST API framework suitable for handling audit log operations.
+Provides a lightweight REST API framework for handling audit log operations.
 
 ---
 
-## MongoDB
+## MongoDB Atlas
 
-MongoDB stores audit logs as documents, making it ideal for flexible log structures and handling large datasets efficiently.
+MongoDB Atlas offers a scalable cloud database suitable for storing audit log documents efficiently.
 
 ---
 
 ## Server-side Pagination
 
-Pagination is implemented on the backend to improve performance when working with thousands of audit log records.
-
-Instead of sending every record to the client, only the required page is fetched.
+Pagination is implemented on the backend to reduce network traffic and improve performance for large datasets.
 
 ---
 
 ## Server-side Search
 
-Searching is performed on the server to minimize data transfer and improve performance.
+Searching is handled within MongoDB queries, minimizing unnecessary data transfer.
 
 ---
 
 ## Server-side Filtering
 
-Filtering by severity and status is processed within MongoDB queries instead of the client.
+Filtering is processed in MongoDB for better scalability and efficiency.
 
 ---
 
 ## Server-side Sorting
 
-Sorting is handled by MongoDB using timestamps, ensuring accurate ordering even with large datasets.
+Sorting is handled directly by MongoDB using timestamps to ensure accurate ordering.
 
 ---
 
 ## Material UI
 
-Material UI provides a professional and responsive interface while reducing development time.
+Material UI provides a clean, responsive, and professional interface.
 
 ---
 
 ## Recharts
 
-Recharts was selected for creating responsive pie charts with minimal configuration.
+Used for responsive data visualization with minimal configuration.
 
 ---
 
-# 📈 Performance
+# 🚀 Performance
 
-The application is designed to efficiently handle thousands of audit logs.
-
-Implemented optimizations include:
+The application is optimized using:
 
 - Server-side Pagination
-- Indexed MongoDB Queries
-- Lightweight REST APIs
-- Efficient React Rendering
-- Component-based Architecture
+- Server-side Search
+- Server-side Filtering
+- Server-side Sorting
+- Efficient REST APIs
+- Component-based React Architecture
 
 ---
 
-# 🌙 UI Features
+# 🎨 UI Features
 
 - Responsive Layout
+- Professional Dashboard
 - Dark Theme
 - Light Theme
-- Professional Dashboard
 - Interactive Charts
 - Upload Notifications
-- Loading Indicators
-- Error Handling
-- Hover Effects
-- Modern Material Design
+- Loading Spinner
+- Empty State Handling
+- Error Alerts
+- Responsive Table
 
 ---
 
@@ -446,36 +536,19 @@ Implemented optimizations include:
 The application handles
 
 - Invalid JSON Upload
-- Empty File Upload
+- Empty Upload Requests
 - Database Errors
-- Network Errors
-- API Failures
+- API Errors
+- Network Failures
 - Invalid Requests
 
-Users receive meaningful error messages through Material UI alerts.
-
----
-
-# 📦 Future Improvements
-
-Potential enhancements include
-
-- JWT Authentication
-- Role-based Access Control
-- Export Logs to CSV
-- Export Logs to PDF
-- Log Detail Modal
-- Date Range Filters
-- Real-time Log Monitoring using WebSockets
-- Dashboard Analytics
-- Audit History
-- User Activity Tracking
+Meaningful feedback is displayed using Material UI Alerts and Snackbars.
 
 ---
 
 # 🧪 Testing
 
-The application has been tested for
+The following features were tested successfully
 
 - Bulk Upload
 - Search
@@ -486,52 +559,86 @@ The application has been tested for
 - Upload Notifications
 - Responsive Layout
 - Theme Switching
+- API Responses
 
 ---
 
-# 🌐 Deployment
+# 📈 Future Improvements
 
-## Frontend
-
-Deploy using
-
-- Vercel
+- JWT Authentication
+- Role-Based Access Control
+- Date Range Filtering
+- Export Logs to CSV
+- Export Logs to PDF
+- Real-time Log Monitoring
+- WebSocket Integration
+- Advanced Dashboard Analytics
+- User Activity Tracking
 
 ---
 
-## Backend
+# ✅ Assignment Checklist
 
-Deploy using
+| Requirement | Status |
+|-------------|--------|
+| Bulk Upload API (10,000 Logs) | ✅ |
+| React Dashboard | ✅ |
+| MongoDB Storage | ✅ |
+| Server-side Search | ✅ |
+| Server-side Filtering | ✅ |
+| Server-side Sorting | ✅ |
+| Server-side Pagination | ✅ |
+| Responsive UI | ✅ |
+| GitHub Repository | ✅ |
+| Deployment | ✅ |
+| README Documentation | ✅ |
 
-- Render
+---
+
+# 📸 Screenshots
+
+You can add screenshots here for:
+
+- Dashboard
+- Upload Dialog
+- Charts
+- Dark Mode
+- Search & Filter
 
 ---
 
 # 👨‍💻 Author
 
-**Isravel S**
+## Isravel S
 
-Full Stack Developer
+**Full Stack Developer**
 
-GitHub:
+GitHub
+
 https://github.com/IsravelTECH
 
-LinkedIn:
+LinkedIn
+
 https://www.linkedin.com/in/isravel-s-3a74712a2/
 
-Email:
-israel210904@gmail.com
+Email
+
+israveltech@gmail.com
 
 ---
 
 # 📄 License
 
-This project was developed as part of a Full Stack Technical Assessment and is intended for educational and demonstration purposes.
+This project was developed as part of the **Gidy Associate Software Engineer Technical Assessment**.
+
+It is intended for educational and demonstration purposes.
 
 ---
 
-# ⭐ Thank You
+# 🙏 Acknowledgement
 
 Thank you for reviewing this project.
+
+Feedback and suggestions are always appreciated.
 
 Feedback and suggestions are always welcome.
